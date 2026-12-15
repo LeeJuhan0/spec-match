@@ -77,7 +77,7 @@ class LayerArchitectureTest {
     @ArchTest
     static final ArchRule 수신기와_스케줄러는_repository_와_client_를_호출하지_않는다 = noClasses()
             .that()
-            .resideInAnyPackage("..messaging..", "..scheduler..")
+            .resideInAnyPackage("..messaging..", "..scheduler..", "..runner..")
             .should()
             .dependOnClassesThat()
             .resideInAnyPackage("..repository..", "..client..");

@@ -42,7 +42,7 @@ specmatch:
     enabled: ${SPECMATCH_COLLECT_ENABLED:true}
     cron: "0 0 9,14,19 * * *"
   posting:
-    organization-types: [A2001, A2002, A2003, A2004]
+    organization-types: [A2001, A2002, A2003, A2004, A2005]
     exclude-title-pattern: "의사|전공의|간호|약사|약무|요양|의료직|보건직|선수"
     max-per-run: 10
     extract-model: ${BEDROCK_MODEL:global.anthropic.claude-sonnet-4-6}

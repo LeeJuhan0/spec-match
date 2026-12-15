@@ -16,7 +16,14 @@ public class PostingIntake {
 
     /** 처음 보는 공고면 저장하고 아웃박스에 기록, 이미 있으면 아무것도 하지 않는다 */
     public boolean accept(NoticeSummary notice, Instant now) {
-        if (postingRepository.insertIfNew(notice.noticeId(), notice.organization(), notice.title(), now) == 0) {
+        if (postingRepository.insertIfNew(
+                        notice.noticeId(),
+                        notice.organization(),
+                        notice.title(),
+                        now,
+                        notice.organizationType(),
+                        notice.registeredOn())
+                == 0) {
             return false;
         }
         postingOutboxRepository.save(PostingOutboxEntity.create(notice.noticeId(), now));

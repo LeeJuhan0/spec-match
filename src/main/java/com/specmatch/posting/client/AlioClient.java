@@ -22,7 +22,7 @@ public class AlioClient {
 
     /** 기관 유형의 정규직 신입 공고 목록, 최근 50건 */
     public List<NoticeSummary> fetchNotices(String organizationType) {
-        return NoticeSummary.listFrom(text(restClient.get().uri(LIST_URL, organizationType)));
+        return NoticeSummary.listFrom(text(restClient.get().uri(LIST_URL, organizationType)), organizationType);
     }
 
     /** 공고 상세 정보와 공고문 PDF 주소 */

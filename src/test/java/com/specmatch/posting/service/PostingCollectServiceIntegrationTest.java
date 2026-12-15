@@ -14,6 +14,8 @@ import com.specmatch.posting.domain.NoticeSummary;
 import com.specmatch.posting.messaging.PostingParsePublisher;
 import com.specmatch.posting.repository.PostingOutboxRepository;
 import com.specmatch.support.IntegrationTestSupport;
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,6 +31,9 @@ class PostingCollectServiceIntegrationTest extends IntegrationTestSupport {
 
     @Autowired
     private PostingRelayService postingRelayService;
+
+    @Autowired
+    private Clock clock;
 
     @Autowired
     private PostingOutboxRepository postingOutboxRepository;
@@ -77,7 +82,8 @@ class PostingCollectServiceIntegrationTest extends IntegrationTestSupport {
 
     private void givenNotices(int count) {
         List<NoticeSummary> notices = IntStream.rangeClosed(1, count)
-                .mapToObj(index -> new NoticeSummary("9000" + index, "한국가상발전", "신입직원 채용 " + index))
+                .mapToObj(index ->
+                        new NoticeSummary("9000" + index, "한국가상발전", "신입직원 채용 " + index, "A2001", LocalDate.now(clock)))
                 .toList();
         given(alioClient.fetchNotices(anyString())).willReturn(List.of());
         given(alioClient.fetchNotices("A2001")).willReturn(notices);

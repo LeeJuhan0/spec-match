@@ -13,8 +13,11 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,6 +30,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PostingEntity {
 
+    private static final Pattern FINANCIAL = Pattern.compile("은행|금융|보증|보험|예금|투자|자산관리|신용|예탁|거래소|연금|공제");
     private static final String NOTICE_URL = "https://job.alio.go.kr/recruitview.do?idx=";
 
     @Id
@@ -60,6 +64,17 @@ public class PostingEntity {
 
     private Instant parsedAt;
 
+    @Column(nullable = false, length = 10)
+    private String organizationType = "";
+
+    @Column(nullable = false, length = 300)
+    private String regions = "";
+
+    @Column(nullable = false, length = 500)
+    private String jobFields = "";
+
+    private LocalDate registeredOn;
+
     @Getter(AccessLevel.NONE)
     @OneToMany(mappedBy = "posting", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id")
@@ -89,6 +104,8 @@ public class PostingEntity {
         this.title = detail.title();
         this.period = detail.period();
         this.pdfUrl = detail.pdfUrl();
+        this.regions = detail.regions();
+        this.jobFields = detail.jobFields();
         this.status = PostingStatusEnum.PARSED;
         this.verified = false;
         this.parsedAt = parsedAt;
@@ -96,6 +113,34 @@ public class PostingEntity {
         extracted.stages().forEach(stage -> stages.add(PostingStageEntity.create(this, stage)));
         criteria.clear();
         extracted.criteria().forEach(criterion -> criteria.add(CriterionEntity.create(this, criterion, certificates)));
+    }
+
+    /** 목록에서 알 수 있는 기관 유형과 등록일 기록 */
+    public void describe(String organizationType, LocalDate registeredOn) {
+        this.organizationType = organizationType;
+        this.registeredOn = registeredOn;
+    }
+
+    /** 은행, 보증, 보험처럼 금융 업무를 하는 기관인지 이름으로 판단 */
+    public boolean isFinancial() {
+        return FINANCIAL.matcher(organization).find();
+    }
+
+    /** 근무지 목록 */
+    public List<String> regionList() {
+        return split(regions);
+    }
+
+    /** 표준직무 분류 목록 */
+    public List<String> jobFieldList() {
+        return split(jobFields);
+    }
+
+    private static List<String> split(String joined) {
+        return Arrays.stream(joined.split(","))
+                .map(String::strip)
+                .filter(value -> !value.isEmpty())
+                .toList();
     }
 
     /** 파싱이 끝났는지 확인 */

@@ -5,6 +5,7 @@ import com.specmatch.core.exception.code.ClientErrorCode;
 import com.specmatch.posting.domain.PostingEntity;
 import com.specmatch.posting.domain.PostingStatusEnum;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -32,12 +33,16 @@ public interface PostingRepository extends JpaRepository<PostingEntity, Long> {
     @Modifying
     @Query(
             nativeQuery = true,
-            value = "insert into posting (notice_id, organization, title, status, verified, collected_at)"
-                    + " values (:noticeId, :organization, :title, 'QUEUED', false, :collectedAt)"
+            value = "insert into posting (notice_id, organization, title, status, verified, collected_at,"
+                    + " organization_type, regions, job_fields, registered_on)"
+                    + " values (:noticeId, :organization, :title, 'QUEUED', false, :collectedAt,"
+                    + " :organizationType, '', '', :registeredOn)"
                     + " on conflict (notice_id) do nothing")
     int insertIfNew(
             @Param("noticeId") String noticeId,
             @Param("organization") String organization,
             @Param("title") String title,
-            @Param("collectedAt") Instant collectedAt);
+            @Param("collectedAt") Instant collectedAt,
+            @Param("organizationType") String organizationType,
+            @Param("registeredOn") LocalDate registeredOn);
 }

@@ -12,7 +12,13 @@ public final class PostingFixture {
         PostingEntity posting =
                 PostingEntity.create(noticeId, "한국가상발전", "신입직원 채용", Instant.parse("2026-12-01T00:00:00Z"));
         posting.applyParsed(
-                new NoticeDetail("한국가상발전", "신입직원 채용", "26.12.01 ~ 26.12.15", "https://example.com/notice.pdf"),
+                new NoticeDetail(
+                        "한국가상발전",
+                        "신입직원 채용",
+                        "26.12.01 ~ 26.12.15",
+                        "https://example.com/notice.pdf",
+                        "서울,울산",
+                        "전기.전자,정보통신"),
                 new ExtractedCriteria(sampleStages(), criteria),
                 CertificateFixture.of(criteria),
                 Instant.parse("2026-12-01T01:00:00Z"));

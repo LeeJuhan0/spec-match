@@ -7,6 +7,7 @@ import com.specmatch.posting.messaging.PostingQueuedEvent;
 import com.specmatch.posting.repository.PostingIntake;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,12 +27,14 @@ public class PostingCollectService {
     private final PostingProperties properties;
     private final Clock clock;
 
-    /** 처음 보는 공고만 상한까지 저장, 큐 발행은 커밋 뒤에 한다 */
+    /** 오늘 등록된 공고 중 처음 보는 것만 상한까지 저장, 큐 발행은 커밋 뒤에 한다 */
     @Transactional
     public void collect() {
         Instant now = clock.instant();
+        LocalDate today = LocalDate.now(clock);
         List<NoticeSummary> notices = properties.organizationTypes().stream()
                 .flatMap(organizationType -> alioClient.fetchNotices(organizationType).stream())
+                .filter(notice -> notice.registeredOn(today))
                 .filter(notice -> !notice.titleMatches(properties.excludeTitlePattern()))
                 .toList();
 
