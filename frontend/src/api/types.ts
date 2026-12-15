@@ -108,3 +108,22 @@ export interface User {
   displayName: string
   spec: UserSpec
 }
+
+export type Eligibility = 'ALL' | 'ELIGIBLE' | 'INELIGIBLE'
+export type MatchSort = 'PERCENT' | 'LATEST' | 'NAME'
+
+export interface MatchCondition {
+  page: number
+  eligibility: Eligibility
+  financial: boolean
+  region: string
+  jobField: string
+  sort: MatchSort
+}
+
+export interface MatchPage {
+  matches: { items: MatchResponse[]; page: number; size: number; totalElements: number; totalPages: number }
+  counts: { all: number; eligible: number; ineligible: number }
+  regions: string[]
+  jobFields: string[]
+}

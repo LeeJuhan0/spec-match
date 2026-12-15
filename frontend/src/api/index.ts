@@ -1,4 +1,4 @@
-import { ApiError, type Certificate, type MatchRequest, type MatchResponse, type User, type UserSpec } from './types'
+import { ApiError, type Certificate, type MatchCondition, type MatchPage, type MatchRequest, type User, type UserSpec } from './types'
 
 function csrfToken(): string {
   const cookie = document.cookie.split('; ').find((entry) => entry.startsWith('XSRF-TOKEN='))
@@ -14,9 +14,13 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return body.data
 }
 
-export async function matchPostings(request: MatchRequest): Promise<MatchResponse[]> {
-  const data = await call<{ items: MatchResponse[] }>('/api/v1/matches', { method: 'POST', body: JSON.stringify(request) })
-  return data.items
+export async function matchPostings(request: MatchRequest, condition: MatchCondition): Promise<MatchPage> {
+  const query = new URLSearchParams({ page: String(condition.page), eligibility: condition.eligibility, financial: String(condition.financial), region: condition.region, jobField: condition.jobField, sort: condition.sort })
+  return call<MatchPage>(`/api/v1/matches?${query}`, { method: 'POST', body: JSON.stringify(request) })
+}
+
+export async function submitInquiry(content: string, contact: string): Promise<void> {
+  await call('/api/v1/inquiries', { method: 'POST', body: JSON.stringify({ content, contact }) })
 }
 
 export async function getCertificates(): Promise<Certificate[]> {

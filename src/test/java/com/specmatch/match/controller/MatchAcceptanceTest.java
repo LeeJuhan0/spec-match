@@ -32,12 +32,16 @@ class MatchAcceptanceTest extends IntegrationTestSupport {
                         """
                                         .formatted(certificateId)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.items[0].eligible").value(true))
-                .andExpect(jsonPath("$.data.items[0].percent").value(87.9))
-                .andExpect(jsonPath("$.data.items[0].scores[0].earned").value(25.76))
-                .andExpect(jsonPath("$.data.items[0].stages[0].carryOver").value("다음 전형에 반영하지 않음"))
-                .andExpect(jsonPath("$.data.items[0].stages[0].earned").value(30.76))
-                .andExpect(jsonPath("$.data.items[0].scores[2].items[0].certificates[0]")
+                .andExpect(jsonPath("$.data.matches.items[0].eligible").value(true))
+                .andExpect(jsonPath("$.data.matches.totalElements").value(1))
+                .andExpect(jsonPath("$.data.counts.eligible").value(1))
+                .andExpect(jsonPath("$.data.regions[0]").value("서울"))
+                .andExpect(jsonPath("$.data.matches.items[0].percent").value(87.9))
+                .andExpect(jsonPath("$.data.matches.items[0].scores[0].earned").value(25.76))
+                .andExpect(
+                        jsonPath("$.data.matches.items[0].stages[0].carryOver").value("다음 전형에 반영하지 않음"))
+                .andExpect(jsonPath("$.data.matches.items[0].stages[0].earned").value(30.76))
+                .andExpect(jsonPath("$.data.matches.items[0].scores[2].items[0].certificates[0]")
                         .value("정보처리기사"));
     }
 

@@ -114,3 +114,13 @@ select.chip { appearance: none; padding-right: 30px; font-family: inherit; color
 .chip-count { align-self: center; font-size: var(--text-m); font-weight: 700; color: var(--color-fg-subtle); margin-left: 4px; }
 .posting-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .posting-meta span { padding: 2px 8px; border-radius: var(--radius-full); background: var(--color-neutral-weak); font-size: var(--text-xs); color: var(--color-fg-muted); }
+
+.pagination { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
+.pagination .pill { background: var(--color-layer); min-width: 36px; justify-content: center; }
+.pagination .pill.selected { background: var(--color-inverted); }
+.pagination .pill:disabled { color: var(--color-fg-disabled); cursor: default; }
+.dialog { width: min(520px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: var(--radius-l); box-shadow: var(--shadow-floating); }
+.dialog::backdrop { background: rgba(26, 28, 32, 0.45); }
+.field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--color-stroke); border-radius: var(--radius-m); font: inherit; resize: vertical; outline: none; }
+.field textarea:focus { border-color: var(--color-fg); }
+.notice.positive { background: var(--color-positive-weak); color: var(--color-positive); }

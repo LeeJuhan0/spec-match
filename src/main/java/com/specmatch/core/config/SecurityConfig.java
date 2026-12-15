@@ -42,7 +42,8 @@ public class SecurityConfig {
                         .authenticated()
                         .anyRequest()
                         .permitAll())
-                .csrf(csrf -> csrf.spa().ignoringRequestMatchers("/api/v1/matches", "/api/v1/match-jobs"))
+                .csrf(csrf -> csrf.spa()
+                        .ignoringRequestMatchers("/api/v1/matches", "/api/v1/match-jobs", "/api/v1/inquiries"))
                 .exceptionHandling(handling ->
                         handling.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .logout(logout -> logout.logoutSuccessUrl("/"));

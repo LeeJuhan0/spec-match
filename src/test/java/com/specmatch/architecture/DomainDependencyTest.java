@@ -20,7 +20,11 @@ class DomainDependencyTest {
             .resideInAPackage("com.specmatch.core..")
             .should()
             .dependOnClassesThat()
-            .resideInAnyPackage("com.specmatch.posting..", "com.specmatch.match..", "com.specmatch.user..");
+            .resideInAnyPackage(
+                    "com.specmatch.posting..",
+                    "com.specmatch.match..",
+                    "com.specmatch.user..",
+                    "com.specmatch.inquiry..");
 
     @ArchTest
     static final ArchRule posting_은_match_에_의존하지_않는다 = noClasses()
@@ -41,7 +45,7 @@ class DomainDependencyTest {
     /** 다른 도메인에서는 repository, domain 만 쓰고 그 밖의 계층은 참조하지 않는다 */
     @ArchTest
     static void 다른_도메인의_내부_계층을_참조하지_않는다(JavaClasses classes) {
-        for (String domain : List.of("posting", "match", "user")) {
+        for (String domain : List.of("posting", "match", "user", "inquiry")) {
             classes()
                     .that()
                     .resideInAnyPackage(
