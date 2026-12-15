@@ -14,6 +14,10 @@ Table posting {
   verified boolean [not null, default: false, note: '원문 대조를 마친 공고만 공개']
   collected_at timestamptz [not null]
   parsed_at timestamptz
+  organization_type varchar(10) [not null, note: '잡알리오 기관 유형 코드']
+  regions varchar(300) [not null, note: '근무지, 쉼표로 구분']
+  job_fields varchar(500) [not null, note: '표준직무 분류, 쉼표로 구분']
+  registered_on date [note: '잡알리오 등록일']
 }
 
 Table criterion {
@@ -125,4 +129,11 @@ Table user_certificate {
   indexes {
     (user_id, certificate_id) [pk]
   }
+}
+
+Table inquiry {
+  id bigint [pk, increment]
+  content text [not null, note: '2000자까지']
+  contact varchar(200) [note: '답변받을 연락처, 선택']
+  created_at timestamptz [not null]
 }

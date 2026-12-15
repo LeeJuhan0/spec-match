@@ -142,7 +142,7 @@ def match_queue():
 
 
 TABLES = {
-    "posting": ("공고", "orange", ["PK id", "notice_id UK", "organization", "title", "period", "pdf_url", "status", "verified", "collected_at", "parsed_at"]),
+    "posting": ("공고", "orange", ["PK id", "notice_id UK", "organization", "organization_type", "title", "period", "regions", "job_fields", "registered_on", "pdf_url", "status", "verified", "collected_at", "parsed_at"]),
     "posting_stage": ("전형 단계", "orange", ["PK id", "FK posting_id", "name", "stage_order", "total_score", "selection", "carry_over"]),
     "criterion": ("정량 기준", "orange", ["PK id", "FK posting_id", "label", "group_name", "target", "stage", "category", "role", "test", "rule", "minimum", "full_score", "max_count", "points", "unit", "quote"]),
     "criterion_step": ("구간 점수표", "orange", ["FK criterion_id", "minimum", "points"]),
@@ -154,24 +154,25 @@ TABLES = {
     "posting_outbox": ("파싱 요청 아웃박스", "blue", ["PK id", "notice_id UK", "created_at"]),
     "extraction_log": ("AI 추출 기록", "blue", ["PK id", "FK posting_id", "model", "notice_text", "output_json", "input_tokens", "output_tokens", "elapsed_millis", "faithfulness", "evaluated_at", "created_at"]),
     "match_job": ("큐 매칭 작업", "blue", ["PK id", "status", "result_json", "created_at", "completed_at"]),
+    "inquiry": ("문의", "blue", ["PK id", "content", "contact", "created_at"]),
 }
 PLACES = {
-    "posting": (40, 110), "posting_stage": (40, 392), "posting_outbox": (40, 614),
+    "posting": (40, 110), "posting_stage": (40, 472), "posting_outbox": (40, 694),
     "criterion": (320, 110), "extraction_log": (320, 512),
     "criterion_step": (600, 110), "criterion_certificate": (600, 252), "certificate": (600, 374), "match_job": (600, 516),
-    "user_certificate": (880, 374), "users": (880, 110), "user_spec": (1160, 110),
+    "user_certificate": (880, 374), "users": (880, 110), "user_spec": (1160, 110), "inquiry": (1160, 374),
 }
 LINKS = [("posting_stage", "posting"), ("criterion", "posting"), ("extraction_log", "posting"), ("criterion_step", "criterion"), ("criterion_certificate", "criterion"), ("criterion_certificate", "certificate"), ("user_certificate", "certificate"), ("user_certificate", "users"), ("user_spec", "users")]
 WIDTH, ROW = 240, 20
 
 
 def erd():
-    c = Canvas(1440, 820)
+    c = Canvas(1440, 840)
     c.text(40, 50, "스펙매치 ERD", 24, 700)
-    c.text(230, 50, "PostgreSQL 테이블 12개, Flyway 마이그레이션 기준", 13, color=MUTED)
+    c.text(230, 50, "PostgreSQL 테이블 13개, Flyway 마이그레이션 기준", 13, color=MUTED)
     for title, color, x in [("공고와 기준", "orange", 40), ("자격증 마스터", "green", 600), ("사용자", "purple", 880)]:
         c.text(x, 88, title, 14, 700, COLORS[color])
-    c.text(880, 520, "파란 선의 표는 운영 테이블이다. posting_outbox, extraction_log, match_job", 11, color=MUTED)
+    c.text(880, 520, "파란 선의 표는 운영 테이블이다. posting_outbox, extraction_log, match_job, inquiry", 11, color=MUTED)
 
     def height(name):
         return 44 + len(TABLES[name][2]) * ROW + 8
