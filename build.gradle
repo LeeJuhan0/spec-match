@@ -1,0 +1,97 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.diffplug.spotless' version '7.2.1'
+}
+
+group = 'com'
+version = '0.0.1-SNAPSHOT'
+description = 'spec-match'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly 'org.postgresql:postgresql'
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-client'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+    implementation 'com.anthropic:anthropic-java:3.3.0'
+    implementation 'com.anthropic:anthropic-java-bedrock:3.3.0'
+    implementation 'org.apache.pdfbox:pdfbox:3.0.5'
+
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    testImplementation 'org.testcontainers:testcontainers-postgresql'
+    testImplementation 'com.tngtech.archunit:archunit-junit5:1.4.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+spotless {
+    java {
+        target 'src/*/java/**/*.java'
+        importOrder('\\#', '')
+        palantirJavaFormat('2.75.0')
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        leadingTabsToSpaces(4)
+        endWithNewline()
+    }
+}
+
+jar {
+    enabled = false
+}
+
+def skipFrontend = project.hasProperty('skipFrontend')
+
+tasks.register('npmCi', Exec) {
+    onlyIf { !skipFrontend }
+    workingDir 'frontend'
+    commandLine 'npm', 'ci'
+    inputs.file('frontend/package-lock.json')
+    outputs.dir('frontend/node_modules')
+}
+
+tasks.register('npmBuild', Exec) {
+    onlyIf { !skipFrontend }
+    dependsOn 'npmCi'
+    workingDir 'frontend'
+    commandLine 'npm', 'run', 'build'
+    inputs.dir('frontend/src')
+    inputs.files('frontend/index.html', 'frontend/package.json', 'frontend/vite.config.ts')
+    outputs.dir('frontend/dist')
+}
+
+processResources {
+    from(tasks.named('npmBuild')) {
+        into 'static'
+    }
+}

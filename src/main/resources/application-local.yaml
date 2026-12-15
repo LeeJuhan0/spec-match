@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/specmatch
+    username: specmatch
+    password: specmatch_local
+  rabbitmq:
+    host: localhost
+    username: specmatch
+    password: specmatch_local
+
+specmatch:
+  collect:
+    enabled: false

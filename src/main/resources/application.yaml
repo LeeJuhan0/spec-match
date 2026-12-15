@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: spec-match
+  profiles:
+    default: local
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 200
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 10s
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+specmatch:
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+  worker:
+    enabled: ${SPECMATCH_WORKER_ENABLED:true}
+  collect:
+    enabled: ${SPECMATCH_COLLECT_ENABLED:true}
+    cron: "0 0 9,14,19 * * *"
+  posting:
+    organization-types: [A2001, A2002, A2003, A2004]
+    exclude-title-pattern: "의사|전공의|간호|약사|약무|요양|의료직|보건직|선수"
+    max-per-run: 10
+    extract-model: ${BEDROCK_MODEL:global.anthropic.claude-sonnet-4-6}
+
+server:
+  forward-headers-strategy: framework
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+logging:
+  pattern:
+    level: "%5p [%X{traceId:-}]"
