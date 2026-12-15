@@ -30,7 +30,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PostingEntity {
 
-    private static final Pattern FINANCIAL = Pattern.compile("은행|금융|보증|보험|예금|투자|자산관리|신용|예탁|거래소|연금|공제");
+    private static final Pattern FINANCIAL = Pattern.compile("은행|금융|보증기금|주택도시보증|예금보험|무역보험|투자|자산관리|예탁|한국거래소");
     private static final String NOTICE_URL = "https://job.alio.go.kr/recruitview.do?idx=";
 
     @Id
