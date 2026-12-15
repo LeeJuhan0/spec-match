@@ -50,19 +50,19 @@ quote 에는 근거가 된 공고문 문장을 그대로 옮긴다.
     {
       "label": "토익 700점 이상", "group": "어학 지원 자격", "target": "공통", "stage": "",
       "category": "LANGUAGE", "role": "REQUIREMENT", "test": "TOEIC", "rule": "MINIMUM",
-      "minimum": 700, "full": 0, "steps": [], "names": [], "maxCount": 1, "points": 0, "unit": "POINT",
+      "minimum": 700, "full": 0, "steps": [], "names": [], "maxCount": 1, "points": 0, "unit": "POINT", "combine": "BEST", "groupMax": 0,
       "quote": "토익 700점 이상"
     },
     {
       "label": "정보처리기사 가점", "group": "IT 자격증 가점", "target": "전산", "stage": "서류전형",
       "category": "IT", "role": "BONUS", "test": "CERTIFICATE", "rule": "HOLDING",
-      "minimum": 0, "full": 0, "steps": [], "names": ["정보처리기사", "정보보안기사"], "maxCount": 1, "points": 5, "unit": "POINT",
+      "minimum": 0, "full": 0, "steps": [], "names": ["정보처리기사", "정보보안기사"], "maxCount": 1, "points": 5, "unit": "POINT", "combine": "BEST", "groupMax": 0,
       "quote": "정보처리기사, 정보보안기사 5점"
     },
     {
       "label": "한국사 가점", "group": "한국사 가점", "target": "공통", "stage": "필기전형",
       "category": "KOREAN_HISTORY", "role": "BONUS", "test": "KOREAN_HISTORY", "rule": "TABLE",
-      "minimum": 0, "full": 0, "steps": [{"minimum": 4, "points": 1}, {"minimum": 6, "points": 3}], "names": [], "maxCount": 1, "points": 3, "unit": "PERCENT",
+      "minimum": 0, "full": 0, "steps": [{"minimum": 4, "points": 1}, {"minimum": 6, "points": 3}], "names": [], "maxCount": 1, "points": 3, "unit": "PERCENT", "combine": "BEST", "groupMax": 0,
       "quote": "한국사능력검정시험 3급 1%, 1급 3%"
     }
   ]
@@ -76,6 +76,7 @@ quote 에는 근거가 된 공고문 문장을 그대로 옮긴다.
 | test | TOEIC, TOEIC_SPEAKING, TEPS, TOEFL, OPIC, KOREAN_HISTORY, DEGREE, CERTIFICATE |
 | rule | MINIMUM, LINEAR, TABLE, HOLDING |
 | unit | POINT, PERCENT |
+| combine | BEST, SUM |
 
 ## 추가 주의
 
@@ -86,3 +87,15 @@ quote 에는 근거가 된 공고문 문장을 그대로 옮긴다.
 5. 정량 기준이 전혀 없는 공고는 criteria 를 빈 배열로 두고 stages 만 적는다.
 6. 숫자는 따옴표 없이 적는다. 점수가 공고문에 없으면 0 이다.
 7. TOEIC_SPEAKING 은 200점 만점 점수다. 레벨로만 적혀 있으면 Lv5 110, Lv6 130, Lv7 160, IM1 110, IM2 120, IM3 130, IH 140, AL 160 으로 바꾼다.
+
+## 묶음 방식과 묶음 만점
+
+같은 group 의 항목을 합치는 방식을 combine 에 적고, 그 묶음으로 받을 수 있는 점수의 상한을 groupMax 에 적는다. 같은 group 의 모든 항목은 combine 과 groupMax 가 같아야 한다.
+
+| 공고문의 표현 | combine | groupMax | maxCount |
+|---|---|---|---|
+| 여러 시험 중 하나만 인정, 가장 높은 자격증 하나만 인정, 중복 적용 안 됨 | BEST | 0 또는 공고문의 만점 | 1 |
+| 자격증마다 점수를 더함, 자격사항 20점 안에서 합산 | SUM | 20 | 1. 개수 제한이 공고문에 없으면 임의로 정하지 않는다 |
+| 한 개당 3점, 최대 2개까지 인정 | SUM | 0 또는 공고문의 만점 | 2 |
+
+등급별로 점수가 다른 자격증 표는 등급마다 항목을 하나씩 만들고 points 에 그 등급의 한 개당 점수를 적는다. 예를 들어 자격사항 20점에서 10점, 7점, 5점, 3점, 1점 등급이 있으면 항목 다섯 개를 같은 group, combine SUM, groupMax 20, maxCount 1 로 만든다. 합산인지 하나만 인정인지 공고문에 없으면 BEST 로 둔다.

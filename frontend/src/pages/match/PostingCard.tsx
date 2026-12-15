@@ -15,30 +15,42 @@ function bestOf(group: MatchGroup): MatchItem {
 function holdingSummary(group: MatchGroup) {
   const names = [...new Set(group.items.flatMap((item) => item.certificates))]
   const owned = [...new Set(group.items.flatMap((item) => item.ownedCertificates))]
-  const item = bestOf(group)
-  return { names, owned, perCertificate: item.points, maxCount: item.maxCount }
+  return { names, owned }
 }
 
 function Detail({ group }: { group: MatchGroup }) {
   const [all, setAll] = useState(false)
   const unit = UNIT[group.unit]
   if (group.items[0].rule === 'HOLDING') {
-    const { names, owned, perCertificate, maxCount } = holdingSummary(group)
+    const { names, owned } = holdingSummary(group)
+    const tiers = group.items.filter((item) => item.certificates.length > 0)
+    const scored = group.role !== 'REQUIREMENT'
     return (
       <div className="detail">
         <p>
-          인정 자격증 {names.length}종 중 하나 이상
-          {group.role !== 'REQUIREMENT' && ` · 개당 ${perCertificate}${unit} · 최대 ${maxCount}개 인정`}
+          인정 자격증 {names.length}종
+          {scored && (group.combine === 'SUM' ? ` · 자격증마다 점수를 더해 최대 ${group.max}${unit}` : ` · 가장 높은 하나만 인정 · 최대 ${group.max}${unit}`)}
+          {!scored && ' 중 하나 이상 보유'}
         </p>
         <p>{owned.length > 0 ? `보유: ${owned.join(', ')}` : '보유한 인정 자격증 없음'}</p>
-        <p className="names">
-          {(all ? names : names.slice(0, NAMES_SHOWN)).join(', ')}
-          {names.length > NAMES_SHOWN && (
-            <button type="button" className="text-button" onClick={() => setAll(!all)}>
-              {all ? '접기' : `외 ${names.length - NAMES_SHOWN}종 모두 보기`}
-            </button>
-          )}
-        </p>
+        {(all ? tiers : tiers.slice(0, 2)).map((item, index) => (
+          <p key={index} className="names">
+            {scored && (
+              <strong>
+                {item.points}
+                {unit}
+                {item.maxCount > 1 && ` (최대 ${item.maxCount}개)`}
+              </strong>
+            )}{' '}
+            {(all ? item.certificates : item.certificates.slice(0, NAMES_SHOWN)).join(', ')}
+            {!all && item.certificates.length > NAMES_SHOWN && ` 외 ${item.certificates.length - NAMES_SHOWN}종`}
+          </p>
+        ))}
+        {(tiers.length > 2 || names.length > NAMES_SHOWN) && (
+          <button type="button" className="text-button" style={{ margin: 0, alignSelf: 'flex-start' }} onClick={() => setAll(!all)}>
+            {all ? '접기' : `점수 등급 ${tiers.length}개와 자격증 모두 보기`}
+          </button>
+        )}
       </div>
     )
   }

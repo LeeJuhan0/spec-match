@@ -32,6 +32,8 @@ public final class CriterionFixture {
                 1,
                 points,
                 ScoreUnitEnum.POINT,
+                CriterionCombineEnum.BEST,
+                0.0,
                 "");
     }
 
@@ -52,6 +54,8 @@ public final class CriterionFixture {
                 1,
                 points,
                 ScoreUnitEnum.POINT,
+                CriterionCombineEnum.BEST,
+                0.0,
                 "");
     }
 
@@ -72,6 +76,8 @@ public final class CriterionFixture {
                 1,
                 points,
                 ScoreUnitEnum.PERCENT,
+                CriterionCombineEnum.BEST,
+                0.0,
                 "");
     }
 
@@ -97,6 +103,31 @@ public final class CriterionFixture {
                 maxCount,
                 points,
                 ScoreUnitEnum.POINT,
+                CriterionCombineEnum.BEST,
+                0.0,
+                "");
+    }
+
+    /** 등급별 점수를 더하고 묶음 만점을 넘지 않는 자격증 항목 */
+    public static ExtractedCriterion tier(String group, List<String> names, double points, double groupMax) {
+        return new ExtractedCriterion(
+                group + " " + points + "점",
+                group,
+                CriterionEntity.COMMON_TARGET,
+                STAGE,
+                CriterionCategoryEnum.ETC,
+                CriterionRoleEnum.SCORE,
+                CriterionTestEnum.CERTIFICATE,
+                CriterionRuleEnum.HOLDING,
+                0,
+                0,
+                List.of(),
+                names,
+                1,
+                points,
+                ScoreUnitEnum.POINT,
+                CriterionCombineEnum.SUM,
+                groupMax,
                 "");
     }
 }

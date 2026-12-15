@@ -76,6 +76,13 @@ public class CriterionEntity {
     @Column(nullable = false)
     private int maxCount;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private CriterionCombineEnum combine;
+
+    @Column(nullable = false)
+    private double groupMax;
+
     @Column(nullable = false)
     private double points;
 
@@ -113,6 +120,8 @@ public class CriterionEntity {
         criterion.full = extracted.full();
         criterion.maxCount = Math.max(1, extracted.maxCount());
         criterion.points = extracted.points();
+        criterion.combine = extracted.combineOrBest();
+        criterion.groupMax = extracted.groupMaxOrZero();
         criterion.unit = extracted.unit();
         criterion.quote = extracted.quote();
         criterion.steps.addAll(extracted.steps());

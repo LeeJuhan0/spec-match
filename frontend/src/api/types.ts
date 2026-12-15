@@ -42,6 +42,7 @@ export interface MatchGroup {
   category: Category
   role: 'REQUIREMENT' | 'BONUS' | 'SCORE'
   unit: 'POINT' | 'PERCENT'
+  combine: 'BEST' | 'SUM'
   satisfied: boolean
   earned: number
   max: number

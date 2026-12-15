@@ -8,6 +8,7 @@ ENUMS = {
     "test": {"TOEIC", "TOEIC_SPEAKING", "TEPS", "TOEFL", "OPIC", "KOREAN_HISTORY", "DEGREE", "CERTIFICATE"},
     "rule": {"MINIMUM", "LINEAR", "TABLE", "HOLDING"},
     "unit": {"POINT", "PERCENT"},
+    "combine": {"BEST", "SUM"},
 }
 TEXT_LIMITS = {"label": 200, "group": 200, "target": 100, "stage": 100}
 RANGES = {"TOEIC": 990, "TOEIC_SPEAKING": 200, "TEPS": 600, "TOEFL": 120, "OPIC": 9, "KOREAN_HISTORY": 6, "DEGREE": 5}
@@ -28,7 +29,7 @@ def check(path):
         if len(stage["name"]) > 100:
             errors.append(f"stages[{index}] name 이 100자를 넘는다")
         names.add(stage["name"])
-    required = {"label", "group", "target", "stage", "category", "role", "test", "rule", "minimum", "full", "steps", "names", "maxCount", "points", "unit", "quote"}
+    required = {"label", "group", "target", "stage", "category", "role", "test", "rule", "minimum", "full", "steps", "names", "maxCount", "points", "unit", "combine", "groupMax", "quote"}
     for index, criterion in enumerate(data["criteria"]):
         where = f"criteria[{index}]"
         if set(criterion) != required:
@@ -44,7 +45,7 @@ def check(path):
             errors.append(f"{where} label, group, target 은 비울 수 없다")
         if criterion["stage"] and criterion["stage"] not in names:
             errors.append(f"{where} stage {criterion['stage']!r} 가 stages 에 없다")
-        for field in ("minimum", "full", "points"):
+        for field in ("minimum", "full", "points", "groupMax"):
             if not isinstance(criterion[field], (int, float)) or criterion[field] < 0:
                 errors.append(f"{where} {field} 는 0 이상 숫자")
         if not isinstance(criterion["maxCount"], int) or criterion["maxCount"] < 1:
@@ -73,6 +74,15 @@ def check(path):
             errors.append(f"{where} TABLE 이 아니면 steps 는 빈 배열")
         if criterion["role"] == "REQUIREMENT" and criterion["points"] != 0:
             errors.append(f"{where} REQUIREMENT 의 points 는 0")
+    groups = {}
+    for criterion in data["criteria"]:
+        if not isinstance(criterion, dict) or "group" not in criterion:
+            continue
+        key = (criterion.get("role"), criterion.get("stage"), criterion.get("target"), criterion.get("group"))
+        groups.setdefault(key, set()).add((criterion.get("combine"), criterion.get("groupMax")))
+    for key, values in groups.items():
+        if len(values) > 1:
+            errors.append(f"group {key[3]!r} 의 항목은 combine 과 groupMax 가 같아야 한다: {sorted(map(str, values))}")
     return errors
 
 

@@ -46,20 +46,22 @@ public class PostingImportRunner implements ApplicationRunner {
                 continue;
             }
             String json = Files.readString(parsed);
-            boolean saved = postingImportService.importOne(new ImportedPosting(
-                    notice.noticeId(),
-                    notice.organizationType(),
-                    LocalDate.parse(notice.registeredOn(), DATE),
-                    new NoticeDetail(
-                            notice.organization(),
-                            notice.title(),
-                            notice.period(),
-                            notice.pdfUrl(),
-                            notice.regions(),
-                            notice.jobFields()),
-                    Files.readString(root.resolve("texts").resolve(notice.noticeId() + ".txt")),
-                    json,
-                    jsonMapper.readValue(json, ExtractedCriteria.class)));
+            boolean saved = postingImportService.importOne(
+                    new ImportedPosting(
+                            notice.noticeId(),
+                            notice.organizationType(),
+                            LocalDate.parse(notice.registeredOn(), DATE),
+                            new NoticeDetail(
+                                    notice.organization(),
+                                    notice.title(),
+                                    notice.period(),
+                                    notice.pdfUrl(),
+                                    notice.regions(),
+                                    notice.jobFields()),
+                            Files.readString(root.resolve("texts").resolve(notice.noticeId() + ".txt")),
+                            json,
+                            jsonMapper.readValue(json, ExtractedCriteria.class)),
+                    environment.getProperty("specmatch.import.replace", Boolean.class, false));
             imported += saved ? 1 : 0;
         }
         log.info("공고 {}건 중 {}건 가져옴", notices.size(), imported);

@@ -11,6 +11,7 @@ import com.specmatch.posting.repository.ExtractionLogRepository;
 import com.specmatch.posting.repository.PostingRepository;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
@@ -29,12 +30,17 @@ public class PostingImportService {
     private final ExtractionLogRepository extractionLogRepository;
     private final Clock clock;
 
-    /** 이미 있는 공고는 건너뛰고 새 공고만 저장, 저장했으면 true */
+    /** 새 공고를 저장하고 저장했으면 true. 이미 있는 공고는 바꾸기로 했을 때만 지우고 다시 저장한다 */
     @Transactional
-    public boolean importOne(ImportedPosting imported) {
-        if (postingRepository.findByNoticeId(imported.noticeId()).isPresent()) {
+    public boolean importOne(ImportedPosting imported, boolean replace) {
+        Optional<PostingEntity> existing = postingRepository.findByNoticeId(imported.noticeId());
+        if (existing.isPresent() && !replace) {
             return false;
         }
+        existing.ifPresent(posting -> {
+            postingRepository.delete(posting);
+            postingRepository.flush();
+        });
         Instant now = clock.instant();
         PostingEntity posting = PostingEntity.create(
                 imported.noticeId(),

@@ -1,24 +1,32 @@
 package com.specmatch.match.domain;
 
+import com.specmatch.posting.domain.CriterionCombineEnum;
 import com.specmatch.posting.domain.CriterionEntity;
 import com.specmatch.posting.domain.CriterionRoleEnum;
 import java.util.List;
+import java.util.stream.DoubleStream;
 
-/** 하나만 충족하면 되는 기준 묶음의 결과, 가장 유리한 항목을 취한다 */
+/** 기준 묶음의 결과. 하나만 인정하는 묶음은 가장 유리한 항목을, 합산하는 묶음은 합을 취한다 */
 public record GroupMatch(
         CriterionEntity first, boolean satisfied, double earned, double max, List<CriterionMatch> items) {
 
-    /** 같은 묶음의 기준별 결과에서 최선의 값 선택 */
+    /** 묶음 방식에 따라 가장 높은 하나를 고르거나 더한다. 묶음 만점이 있으면 그 값을 넘지 않는다 */
     public static GroupMatch of(List<CriterionMatch> items) {
+        CriterionEntity first = items.getFirst().criterion();
+        boolean sums = first.getCombine() == CriterionCombineEnum.SUM;
+        double earned = combine(items.stream().mapToDouble(item -> item.score().earned()), sums);
+        double reachable =
+                combine(items.stream().mapToDouble(item -> item.criterion().maxPoints()), sums);
+        double max = first.getGroupMax() > 0 ? first.getGroupMax() : reachable;
         return new GroupMatch(
-                items.getFirst().criterion(),
-                items.stream().anyMatch(item -> item.score().satisfied()),
-                items.stream().mapToDouble(item -> item.score().earned()).max().orElse(0),
-                items.stream()
-                        .mapToDouble(item -> item.criterion().maxPoints())
-                        .max()
-                        .orElse(0),
-                items);
+                first, items.stream().anyMatch(item -> item.score().satisfied()), Math.min(earned, max), max, items);
+    }
+
+    private static double combine(DoubleStream values, boolean sums) {
+        if (sums) {
+            return values.sum();
+        }
+        return values.max().orElse(0);
     }
 
     /** 충족하지 못하면 지원할 수 없는 묶음인지 확인 */

@@ -7,6 +7,7 @@ import com.specmatch.match.domain.StageMatch;
 import com.specmatch.posting.domain.CertificateEntity;
 import com.specmatch.posting.domain.Certificates;
 import com.specmatch.posting.domain.CriterionCategoryEnum;
+import com.specmatch.posting.domain.CriterionCombineEnum;
 import com.specmatch.posting.domain.CriterionRoleEnum;
 import com.specmatch.posting.domain.CriterionRuleEnum;
 import com.specmatch.posting.domain.CriterionTestEnum;
@@ -47,6 +48,7 @@ public record MatchResponse(
             CriterionCategoryEnum category,
             CriterionRoleEnum role,
             ScoreUnitEnum unit,
+            CriterionCombineEnum combine,
             boolean satisfied,
             double earned,
             double max,
@@ -112,6 +114,7 @@ public record MatchResponse(
                 group.first().getCategory(),
                 group.first().getRole(),
                 group.first().getUnit(),
+                group.first().getCombine(),
                 group.satisfied(),
                 round(group.earned()),
                 group.max(),
