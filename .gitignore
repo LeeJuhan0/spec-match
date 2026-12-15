@@ -17,3 +17,4 @@ loadtest/.certs
 *.pem
 release.tgz
 app.jar
+tools/backlog/work/
