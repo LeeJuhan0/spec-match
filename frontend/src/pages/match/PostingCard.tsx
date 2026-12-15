@@ -150,7 +150,8 @@ function Stages({ match }: { match: MatchResponse }) {
           {stage.max > 0 && (
             <p className="stage-score">
               내 정량 점수 <strong>{stage.earned}</strong> / {stage.max}점
-              {stage.totalScore > 0 && ` · 전형 만점의 ${Math.round((stage.max / stage.totalScore) * 100)}% 가 정량 항목`}
+              {stage.totalScore > 0 && stage.max <= stage.totalScore && ` · 전형 만점의 ${Math.round((stage.max / stage.totalScore) * 100)}% 가 정량 항목`}
+              {stage.totalScore > 0 && stage.max > stage.totalScore && ' · 항목별 만점의 합이 전형 만점보다 큽니다. 항목 사이의 합산 상한은 반영하지 못했습니다'}
             </p>
           )}
           <p>선발: {stage.selection}</p>
