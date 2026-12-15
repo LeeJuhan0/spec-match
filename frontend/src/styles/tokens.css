@@ -1,0 +1,40 @@
+:root {
+  --color-brand: #ff6600;
+  --color-brand-pressed: #e14d00;
+  --color-brand-weak: #fff2ec;
+  --color-fg: #1a1c20;
+  --color-inverted: #2a3038;
+  --color-fg-muted: #555d6d;
+  --color-fg-subtle: #868b94;
+  --color-fg-placeholder: #b0b3ba;
+  --color-fg-disabled: #d1d3d8;
+  --color-positive: #079171;
+  --color-positive-weak: #edfaf6;
+  --color-critical: #fa342c;
+  --color-critical-weak: #fdf0f0;
+  --color-warning: #9b7821;
+  --color-warning-weak: #fff7de;
+  --color-bg: #f3f4f5;
+  --color-layer: #ffffff;
+  --color-neutral-weak: #f3f4f5;
+  --color-neutral-weak-pressed: #eeeff1;
+  --color-stroke: #dcdee3;
+  --color-stroke-subtle: rgba(0, 0, 0, 0.06);
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 1px 0.5px rgba(0, 0, 0, 0.05);
+  --shadow-field: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-floating: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+  --font: -apple-system, system-ui, "Pretendard Variable", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+}
