@@ -1,0 +1,128 @@
+Project spec_match {
+  database_type: 'PostgreSQL'
+  Note: '공기업 채용 공고의 정량 기준과 지원자 스펙 매칭'
+}
+
+Table posting {
+  id bigint [pk, increment]
+  notice_id varchar(20) [not null, unique, note: '잡알리오 공고 번호']
+  organization varchar(100) [not null]
+  title varchar(300) [not null]
+  period varchar(50) [note: '채용 기간, 파싱 후 채움']
+  pdf_url varchar(300) [note: '공고문 PDF 주소, 파싱 후 채움']
+  status varchar(20) [not null, note: 'QUEUED, PARSED']
+  verified boolean [not null, default: false, note: '원문 대조를 마친 공고만 공개']
+  collected_at timestamptz [not null]
+  parsed_at timestamptz
+}
+
+Table criterion {
+  id bigint [pk, increment]
+  posting_id bigint [not null, ref: > posting.id]
+  label varchar(200) [not null]
+  group_name varchar(200) [not null, note: '하나만 충족하면 되는 기준의 묶음 이름']
+  target varchar(100) [not null, note: '모집 분야, 전체 적용이면 공통']
+  role varchar(20) [not null, note: 'REQUIREMENT, BONUS, SCORE']
+  test varchar(20) [not null, note: 'TOEIC, TOEIC_SPEAKING, TEPS, TOEFL, OPIC, KOREAN_HISTORY, DEGREE, CERTIFICATE']
+  rule varchar(20) [not null, note: 'MINIMUM, LINEAR, TABLE, HOLDING']
+  minimum double [not null, note: 'MINIMUM 규칙의 기준 값']
+  full_score double [not null, note: 'LINEAR 규칙의 만점 기준 값']
+  points double [not null, note: '받을 수 있는 최대 점수']
+  unit varchar(10) [not null, note: 'POINT, PERCENT']
+  stage varchar(100) [not null, note: '기준이 적용되는 전형 이름']
+  category varchar(20) [not null, note: 'LANGUAGE, KOREAN_HISTORY, ENGINEERING, IT, DATA, FINANCE, ACCOUNTING, COMPUTER, DEGREE, ETC']
+  max_count int [not null, note: 'HOLDING 규칙의 인정 개수 상한']
+  quote text [not null, note: '근거가 된 공고문 문장']
+
+  indexes {
+    posting_id
+  }
+}
+
+Table criterion_step {
+  criterion_id bigint [not null, ref: > criterion.id]
+  minimum double [not null]
+  points double [not null]
+  Note: 'TABLE 규칙의 구간 점수표'
+}
+
+Table criterion_certificate {
+  criterion_id bigint [not null, ref: > criterion.id]
+  certificate_id bigint [not null, ref: > certificate.id]
+  Note: 'HOLDING 규칙이 인정하는 자격증'
+}
+
+Table certificate {
+  id bigint [pk, increment]
+  name varchar(100) [not null]
+  normalized_name varchar(100) [not null, unique, note: '공백 제거와 소문자, 같은 자격증 판단용']
+  Note: '자격증 마스터, 공고에서 추출한 이름으로 쌓는다'
+}
+
+Table posting_stage {
+  id bigint [pk, increment]
+  posting_id bigint [not null, ref: > posting.id]
+  name varchar(100) [not null]
+  stage_order int [not null]
+  total_score double [not null, note: '전형 만점, 공고문에 없으면 0']
+  selection text [not null, note: '선발 방식']
+  carry_over text [not null, note: '다음 전형이나 최종 합격에 반영되는 방식']
+}
+
+Table posting_outbox {
+  id bigint [pk, increment]
+  notice_id varchar(20) [not null, unique]
+  created_at timestamptz [not null]
+  Note: '아직 큐로 보내지 못한 파싱 요청'
+}
+
+Table extraction_log {
+  id bigint [pk, increment]
+  posting_id bigint [not null, ref: > posting.id]
+  model varchar(100) [not null]
+  notice_text text [not null]
+  output_json text [not null]
+  input_tokens bigint [not null]
+  output_tokens bigint [not null]
+  elapsed_millis bigint [not null]
+  faithfulness double [note: '평가 스크립트가 채운다']
+  evaluated_at timestamptz
+  created_at timestamptz [not null]
+}
+
+Table match_job {
+  id varchar(36) [pk]
+  status varchar(20) [not null, note: 'PENDING, DONE']
+  result_json text
+  created_at timestamptz [not null]
+  completed_at timestamptz
+  Note: '큐 방식 매칭의 결과, 부하 비교용'
+}
+
+Table users {
+  id bigint [pk, increment]
+  google_subject varchar(100) [not null, unique, note: '구글 계정 식별자, 이메일은 저장하지 않는다']
+  display_name varchar(100) [not null]
+  created_at timestamptz [not null]
+}
+
+Table user_spec {
+  user_id bigint [pk, ref: - users.id]
+  toeic int
+  toeic_speaking int
+  teps int
+  toefl int
+  opic varchar(10) [note: 'NL 부터 AL']
+  korean_history_grade int [note: '1 부터 6']
+  degree varchar(20) [note: 'HIGH_SCHOOL 부터 DOCTOR']
+  updated_at timestamptz [not null]
+}
+
+Table user_certificate {
+  user_id bigint [not null, ref: > users.id]
+  certificate_id bigint [not null, ref: > certificate.id]
+
+  indexes {
+    (user_id, certificate_id) [pk]
+  }
+}

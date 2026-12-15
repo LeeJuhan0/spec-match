@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" font-family="-apple-system, 'Pretendard Variable', 'Noto Sans KR', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b6fe0"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868b94"/></marker></defs>
+<rect width="1180" height="470" fill="#fff"/>
+<rect x="48" y="98" width="44" height="44" rx="11" fill="#2a3038"/>
+<text x="70" y="125" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">CRON</text>
+<text x="70" y="162" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">수집 스케줄러</text>
+<text x="70" y="179" font-size="11" fill="#868b94" text-anchor="middle">9시, 14시, 19시</text>
+<rect x="218" y="98" width="44" height="44" rx="11" fill="#079171"/>
+<text x="240" y="125" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">SVC</text>
+<text x="240" y="162" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">수집 서비스</text>
+<text x="240" y="179" font-size="11" fill="#868b94" text-anchor="middle">한 번에 10건까지</text>
+<rect x="330" y="50" width="250" height="150" rx="14" fill="none" stroke="#ff6600" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="346" y="41" width="64" height="18" fill="#fff"/>
+<text x="354" y="54" font-size="12" font-weight="700" fill="#ff6600">한 트랜잭션</text>
+<rect x="378" y="98" width="44" height="44" rx="11" fill="#3b6fe0"/>
+<text x="400" y="125" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PG</text>
+<text x="400" y="162" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">posting</text>
+<text x="400" y="179" font-size="11" fill="#868b94" text-anchor="middle">신규 공고 저장</text>
+<rect x="488" y="98" width="44" height="44" rx="11" fill="#3b6fe0"/>
+<text x="510" y="125" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PG</text>
+<text x="510" y="162" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">posting_outbox</text>
+<text x="510" y="179" font-size="11" fill="#868b94" text-anchor="middle">파싱 요청 기록</text>
+<rect x="668" y="98" width="44" height="44" rx="11" fill="#ff6600"/>
+<text x="690" y="125" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">MQ</text>
+<text x="690" y="162" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">posting.parse</text>
+<text x="690" y="179" font-size="11" fill="#868b94" text-anchor="middle">공고 번호</text>
+<rect x="838" y="98" width="44" height="44" rx="11" fill="#079171"/>
+<text x="860" y="125" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">WRK</text>
+<text x="860" y="162" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">파싱 워커</text>
+<text x="860" y="179" font-size="11" fill="#868b94" text-anchor="middle">재시도 3회</text>
+<rect x="1018" y="38" width="44" height="44" rx="11" fill="#0e9aa7"/>
+<text x="1040" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">ALIO</text>
+<text x="1040" y="102" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">잡알리오</text>
+<text x="1040" y="119" font-size="11" fill="#868b94" text-anchor="middle">공고문 PDF</text>
+<rect x="1018" y="178" width="44" height="44" rx="11" fill="#7c5cff"/>
+<text x="1040" y="205" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">BR</text>
+<text x="1040" y="242" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">Bedrock</text>
+<text x="1040" y="259" font-size="11" fill="#868b94" text-anchor="middle">정량 기준 추출</text>
+<rect x="838" y="328" width="44" height="44" rx="11" fill="#3b6fe0"/>
+<text x="860" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PG</text>
+<text x="860" y="392" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">저장 (한 트랜잭션)</text>
+<text x="860" y="409" font-size="11" fill="#868b94" text-anchor="middle">공고, 기준, 전형, 자격증 마스터, 추출 기록</text>
+<rect x="668" y="328" width="44" height="44" rx="11" fill="#e5484d"/>
+<text x="690" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DLQ</text>
+<text x="690" y="392" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">posting.parse.failed</text>
+<text x="690" y="409" font-size="11" fill="#868b94" text-anchor="middle">3회 실패한 메시지</text>
+<rect x="488" y="328" width="44" height="44" rx="11" fill="#2a3038"/>
+<text x="510" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">CRON</text>
+<text x="510" y="392" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">재전송 스케줄러</text>
+<text x="510" y="409" font-size="11" fill="#868b94" text-anchor="middle">1분마다</text>
+<polyline points="96,120 214,120" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="266,120 374,120" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="426,120 484,120" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="536,120 664,120" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="600" y="112" font-size="11" fill="#868b94" text-anchor="middle">커밋 뒤 발행</text>
+<polyline points="716,120 834,120" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="886,112 960,112 960,60 1014,60" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="886,128 960,128 960,200 1014,200" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="860,190 860,324" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="834,136 690,200 690,324" fill="none" stroke="#868b94" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+<text x="735" y="250" font-size="11" fill="#868b94" text-anchor="middle">재시도 소진</text>
+<polyline points="510,190 510,324" fill="none" stroke="#868b94" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+<text x="460" y="262" font-size="11" fill="#868b94" text-anchor="middle">남은 행 조회</text>
+<polyline points="536,350 610,350 610,150 664,136" fill="none" stroke="#868b94" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+<text x="636" y="250" font-size="11" fill="#868b94" text-anchor="middle">재발행</text>
+</svg>

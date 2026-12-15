@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 240" font-family="-apple-system, 'Pretendard Variable', 'Noto Sans KR', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b6fe0"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868b94"/></marker></defs>
+<rect width="1180" height="240" fill="#fff"/>
+<rect x="68" y="78" width="44" height="44" rx="11" fill="#2a3038"/>
+<text x="90" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">WEB</text>
+<text x="90" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">브라우저</text>
+<text x="90" y="159" font-size="11" fill="#868b94" text-anchor="middle">스펙 입력</text>
+<rect x="378" y="78" width="44" height="44" rx="11" fill="#079171"/>
+<text x="400" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">API</text>
+<text x="400" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">매칭 API</text>
+<text x="400" y="159" font-size="11" fill="#868b94" text-anchor="middle">POST /api/v1/matches</text>
+<rect x="698" y="78" width="44" height="44" rx="11" fill="#3b6fe0"/>
+<text x="720" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PG</text>
+<text x="720" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">PostgreSQL</text>
+<text x="720" y="159" font-size="11" fill="#868b94" text-anchor="middle">공고와 기준 조회 4회</text>
+<rect x="998" y="78" width="44" height="44" rx="11" fill="#079171"/>
+<text x="1020" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DOM</text>
+<text x="1020" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">도메인 계산</text>
+<text x="1020" y="159" font-size="11" fill="#868b94" text-anchor="middle">지원 자격, 충족률</text>
+<polyline points="116,92 374,92" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="245.0" y="85" font-size="11" fill="#868b94" text-anchor="middle">요청</text>
+<polyline points="374,108 116,108" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="245" y="124" font-size="11" fill="#868b94" text-anchor="middle">결과 응답</text>
+<polyline points="426,100 694,100" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="746,100 994,100" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="590" y="210" font-size="13" font-weight="400" fill="#868b94" text-anchor="middle">요청 하나가 계산을 끝내고 바로 응답한다. 초당 800건에서 p95 6.5ms.</text>
+</svg>

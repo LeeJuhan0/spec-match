@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 330" font-family="-apple-system, 'Pretendard Variable', 'Noto Sans KR', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b6fe0"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868b94"/></marker></defs>
+<rect width="1180" height="330" fill="#fff"/>
+<rect x="68" y="78" width="44" height="44" rx="11" fill="#2a3038"/>
+<text x="90" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">WEB</text>
+<text x="90" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">브라우저</text>
+<text x="90" y="159" font-size="11" fill="#868b94" text-anchor="middle">스펙 입력</text>
+<rect x="308" y="78" width="44" height="44" rx="11" fill="#079171"/>
+<text x="330" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">API</text>
+<text x="330" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">접수 API</text>
+<text x="330" y="159" font-size="11" fill="#868b94" text-anchor="middle">POST /api/v1/match-jobs</text>
+<rect x="538" y="78" width="44" height="44" rx="11" fill="#ff6600"/>
+<text x="560" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">MQ</text>
+<text x="560" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">match.job</text>
+<text x="560" y="159" font-size="11" fill="#868b94" text-anchor="middle">작업 번호와 입력값</text>
+<rect x="768" y="78" width="44" height="44" rx="11" fill="#079171"/>
+<text x="790" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">WRK</text>
+<text x="790" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">매칭 워커</text>
+<text x="790" y="159" font-size="11" fill="#868b94" text-anchor="middle">소비자 4개</text>
+<rect x="998" y="78" width="44" height="44" rx="11" fill="#3b6fe0"/>
+<text x="1020" y="105" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PG</text>
+<text x="1020" y="142" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">match_job</text>
+<text x="1020" y="159" font-size="11" fill="#868b94" text-anchor="middle">결과 저장</text>
+<rect x="308" y="228" width="44" height="44" rx="11" fill="#079171"/>
+<text x="330" y="255" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">API</text>
+<text x="330" y="292" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="middle">조회 API</text>
+<text x="330" y="309" font-size="11" fill="#868b94" text-anchor="middle">GET /api/v1/match-jobs/{id}</text>
+<polyline points="116,100 304,100" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="210.0" y="93" font-size="11" fill="#868b94" text-anchor="middle">요청, 202 응답</text>
+<polyline points="356,100 534,100" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="586,100 764,100" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="816,100 994,100" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="90,170 90,250 304,250" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="190" y="242" font-size="11" fill="#868b94" text-anchor="middle">50ms 마다 조회</text>
+<polyline points="356,250 1020,250 1020,170" fill="none" stroke="#868b94" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+<text x="690" y="242" font-size="11" fill="#868b94" text-anchor="middle">완료 여부</text>
+<text x="590" y="315" font-size="13" font-weight="400" fill="#868b94" text-anchor="middle">접수와 조회가 나뉘어 요청 수가 늘고 워커가 밀리면 대기한다. 초당 400건에서 완료까지 p95 15.3s.</text>
+</svg>

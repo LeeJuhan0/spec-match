@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" font-family="-apple-system, 'Pretendard Variable', 'Noto Sans KR', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b6fe0"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868b94"/></marker></defs>
+<rect width="1440" height="820" fill="#fff"/>
+<text x="40" y="50" font-size="24" font-weight="700" fill="#1a1c20" text-anchor="start">스펙매치 ERD</text>
+<text x="230" y="50" font-size="13" font-weight="400" fill="#868b94" text-anchor="start">PostgreSQL 테이블 12개, Flyway 마이그레이션 기준</text>
+<text x="40" y="88" font-size="14" font-weight="700" fill="#ff6600" text-anchor="start">공고와 기준</text>
+<text x="600" y="88" font-size="14" font-weight="700" fill="#079171" text-anchor="start">자격증 마스터</text>
+<text x="880" y="88" font-size="14" font-weight="700" fill="#7c5cff" text-anchor="start">사용자</text>
+<text x="880" y="520" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">파란 선의 표는 운영 테이블이다. posting_outbox, extraction_log, match_job</text>
+<polyline points="60,392 60,362" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="320,132 280,132" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="320,534 280,132" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="600,132 560,132" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="600,274 560,132" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="620,252 620,486" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="880,396 840,396" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="900,374 900,242" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<polyline points="1160,132 1120,132" fill="none" stroke="#868b94" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+<rect x="40" y="110" width="240" height="252" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="40" y="110" width="240" height="4" rx="2" fill="#ff6600"/>
+<text x="52" y="132" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">공고</text>
+<text x="52" y="147" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">posting</text>
+<text x="52" y="168" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="102" y="168" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="52" y="188" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">UK</text>
+<text x="102" y="188" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">notice_id</text>
+<text x="52" y="208" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="208" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">organization</text>
+<text x="52" y="228" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="228" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">title</text>
+<text x="52" y="248" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="248" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">period</text>
+<text x="52" y="268" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="268" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">pdf_url</text>
+<text x="52" y="288" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="288" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">status</text>
+<text x="52" y="308" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="308" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">verified</text>
+<text x="52" y="328" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="328" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">collected_at</text>
+<text x="52" y="348" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="348" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">parsed_at</text>
+<rect x="40" y="392" width="240" height="192" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="40" y="392" width="240" height="4" rx="2" fill="#ff6600"/>
+<text x="52" y="414" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">전형 단계</text>
+<text x="52" y="429" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">posting_stage</text>
+<text x="52" y="450" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="102" y="450" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="52" y="470" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="102" y="470" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">posting_id</text>
+<text x="52" y="490" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="490" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">name</text>
+<text x="52" y="510" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="510" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">stage_order</text>
+<text x="52" y="530" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="530" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">total_score</text>
+<text x="52" y="550" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="550" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">selection</text>
+<text x="52" y="570" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="570" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">carry_over</text>
+<rect x="320" y="110" width="240" height="372" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="320" y="110" width="240" height="4" rx="2" fill="#ff6600"/>
+<text x="332" y="132" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">정량 기준</text>
+<text x="332" y="147" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">criterion</text>
+<text x="332" y="168" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="382" y="168" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="332" y="188" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="382" y="188" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">posting_id</text>
+<text x="332" y="208" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="208" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">label</text>
+<text x="332" y="228" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="228" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">group_name</text>
+<text x="332" y="248" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="248" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">target</text>
+<text x="332" y="268" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="268" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">stage</text>
+<text x="332" y="288" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="288" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">category</text>
+<text x="332" y="308" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="308" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">role</text>
+<text x="332" y="328" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="328" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">test</text>
+<text x="332" y="348" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="348" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">rule</text>
+<text x="332" y="368" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="368" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">minimum</text>
+<text x="332" y="388" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="388" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">full_score</text>
+<text x="332" y="408" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="408" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">max_count</text>
+<text x="332" y="428" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="428" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">points</text>
+<text x="332" y="448" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="448" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">unit</text>
+<text x="332" y="468" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="468" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">quote</text>
+<rect x="600" y="110" width="240" height="112" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="600" y="110" width="240" height="4" rx="2" fill="#ff6600"/>
+<text x="612" y="132" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">구간 점수표</text>
+<text x="612" y="147" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">criterion_step</text>
+<text x="612" y="168" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="662" y="168" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">criterion_id</text>
+<text x="612" y="188" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="188" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">minimum</text>
+<text x="612" y="208" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="208" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">points</text>
+<rect x="600" y="252" width="240" height="92" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="600" y="252" width="240" height="4" rx="2" fill="#ff6600"/>
+<text x="612" y="274" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">기준이 인정하는 자격증</text>
+<text x="612" y="289" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">criterion_certificate</text>
+<text x="612" y="310" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="662" y="310" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">criterion_id</text>
+<text x="612" y="330" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="662" y="330" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">certificate_id</text>
+<rect x="600" y="374" width="240" height="112" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="600" y="374" width="240" height="4" rx="2" fill="#079171"/>
+<text x="612" y="396" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">자격증 마스터</text>
+<text x="612" y="411" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">certificate</text>
+<text x="612" y="432" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="662" y="432" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="612" y="452" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="452" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">name</text>
+<text x="612" y="472" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">UK</text>
+<text x="662" y="472" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">normalized_name</text>
+<rect x="880" y="110" width="240" height="132" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="880" y="110" width="240" height="4" rx="2" fill="#7c5cff"/>
+<text x="892" y="132" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">사용자</text>
+<text x="892" y="147" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">users</text>
+<text x="892" y="168" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="942" y="168" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="892" y="188" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">UK</text>
+<text x="942" y="188" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">google_subject</text>
+<text x="892" y="208" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="942" y="208" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">display_name</text>
+<text x="892" y="228" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="942" y="228" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">created_at</text>
+<rect x="1160" y="110" width="240" height="232" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="1160" y="110" width="240" height="4" rx="2" fill="#7c5cff"/>
+<text x="1172" y="132" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">사용자 스펙</text>
+<text x="1172" y="147" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">user_spec</text>
+<text x="1172" y="168" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK FK</text>
+<text x="1222" y="168" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">user_id</text>
+<text x="1172" y="188" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="188" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">toeic</text>
+<text x="1172" y="208" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="208" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">toeic_speaking</text>
+<text x="1172" y="228" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="228" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">teps</text>
+<text x="1172" y="248" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="248" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">toefl</text>
+<text x="1172" y="268" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="268" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">opic</text>
+<text x="1172" y="288" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="288" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">korean_history_grade</text>
+<text x="1172" y="308" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="308" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">degree</text>
+<text x="1172" y="328" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="1222" y="328" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">updated_at</text>
+<rect x="880" y="374" width="240" height="92" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="880" y="374" width="240" height="4" rx="2" fill="#7c5cff"/>
+<text x="892" y="396" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">사용자 보유 자격증</text>
+<text x="892" y="411" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">user_certificate</text>
+<text x="892" y="432" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="942" y="432" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">user_id</text>
+<text x="892" y="452" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="942" y="452" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">certificate_id</text>
+<rect x="40" y="614" width="240" height="112" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="40" y="614" width="240" height="4" rx="2" fill="#3b6fe0"/>
+<text x="52" y="636" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">파싱 요청 아웃박스</text>
+<text x="52" y="651" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">posting_outbox</text>
+<text x="52" y="672" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="102" y="672" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="52" y="692" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">UK</text>
+<text x="102" y="692" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">notice_id</text>
+<text x="52" y="712" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="102" y="712" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">created_at</text>
+<rect x="320" y="512" width="240" height="272" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="320" y="512" width="240" height="4" rx="2" fill="#3b6fe0"/>
+<text x="332" y="534" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">AI 추출 기록</text>
+<text x="332" y="549" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">extraction_log</text>
+<text x="332" y="570" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="382" y="570" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="332" y="590" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start">FK</text>
+<text x="382" y="590" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">posting_id</text>
+<text x="332" y="610" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="610" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">model</text>
+<text x="332" y="630" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="630" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">notice_text</text>
+<text x="332" y="650" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="650" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">output_json</text>
+<text x="332" y="670" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="670" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">input_tokens</text>
+<text x="332" y="690" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="690" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">output_tokens</text>
+<text x="332" y="710" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="710" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">elapsed_millis</text>
+<text x="332" y="730" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="730" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">faithfulness</text>
+<text x="332" y="750" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="750" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">evaluated_at</text>
+<text x="332" y="770" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="382" y="770" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">created_at</text>
+<rect x="600" y="516" width="240" height="152" rx="8" fill="#fff" stroke="#dcdee3" stroke-width="1.2"/>
+<rect x="600" y="516" width="240" height="4" rx="2" fill="#3b6fe0"/>
+<text x="612" y="538" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">큐 매칭 작업</text>
+<text x="612" y="553" font-size="10" font-weight="400" fill="#868b94" text-anchor="start">match_job</text>
+<text x="612" y="574" font-size="9" font-weight="700" fill="#e5484d" text-anchor="start">PK</text>
+<text x="662" y="574" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">id</text>
+<text x="612" y="594" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="594" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">status</text>
+<text x="612" y="614" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="614" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">result_json</text>
+<text x="612" y="634" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="634" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">created_at</text>
+<text x="612" y="654" font-size="9" font-weight="700" fill="#0e9aa7" text-anchor="start"></text>
+<text x="662" y="654" font-size="11" font-weight="400" fill="#1a1c20" text-anchor="start">completed_at</text>
+</svg>
