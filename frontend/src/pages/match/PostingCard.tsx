@@ -159,6 +159,16 @@ export function PostingCard({ match, onTarget }: { match: MatchResponse; onTarge
             {match.organization} · {match.period}
           </p>
           <p className="posting-title">{match.title}</p>
+          <p className="posting-meta">
+            {match.financial && <span>금융</span>}
+            {match.regions.slice(0, 4).map((name) => (
+              <span key={name}>{name}</span>
+            ))}
+            {match.regions.length > 4 && <span>외 {match.regions.length - 4}곳</span>}
+            {match.jobFields.slice(0, 3).map((name) => (
+              <span key={name}>{name}</span>
+            ))}
+          </p>
         </div>
         {match.percent !== null && (
           <p className="percent">

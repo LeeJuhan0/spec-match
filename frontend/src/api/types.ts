@@ -64,6 +64,11 @@ export interface MatchResponse {
   period: string
   noticeUrl: string
   pdfUrl: string
+  organizationType: string
+  financial: boolean
+  regions: string[]
+  jobFields: string[]
+  registeredOn: string | null
   targets: string[]
   target: string
   eligible: boolean

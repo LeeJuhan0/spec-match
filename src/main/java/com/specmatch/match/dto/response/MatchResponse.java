@@ -11,6 +11,7 @@ import com.specmatch.posting.domain.CriterionRoleEnum;
 import com.specmatch.posting.domain.CriterionRuleEnum;
 import com.specmatch.posting.domain.CriterionTestEnum;
 import com.specmatch.posting.domain.ScoreUnitEnum;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
@@ -22,6 +23,11 @@ public record MatchResponse(
         String period,
         String noticeUrl,
         String pdfUrl,
+        String organizationType,
+        boolean financial,
+        List<String> regions,
+        List<String> jobFields,
+        LocalDate registeredOn,
         List<String> targets,
         String target,
         boolean eligible,
@@ -71,6 +77,11 @@ public record MatchResponse(
                 match.posting().getPeriod(),
                 match.posting().noticeUrl(),
                 match.posting().getPdfUrl(),
+                match.posting().getOrganizationType(),
+                match.posting().isFinancial(),
+                match.posting().regionList(),
+                match.posting().jobFieldList(),
+                match.posting().getRegisteredOn(),
                 match.posting().targets(),
                 match.target(),
                 match.isEligible(),

@@ -16,6 +16,15 @@ const FILTERS = [
 ] as const
 type Filter = (typeof FILTERS)[number][0]
 
+const SORTS = [
+  ['percent', '충족률 높은 순'],
+  ['latest', '최근 등록 순'],
+  ['name', '기관 이름 순'],
+] as const
+type Sort = (typeof SORTS)[number][0]
+
+const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'ko'))
+
 const DEGREES = [
   ['HIGH_SCHOOL', '고졸'],
   ['ASSOCIATE', '전문학사'],
@@ -35,6 +44,10 @@ export function MatchPage() {
   const [user, setUser] = useState<User | null>(null)
   const [googleLogin, setGoogleLogin] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
+  const [financialOnly, setFinancialOnly] = useState(false)
+  const [region, setRegion] = useState('')
+  const [jobField, setJobField] = useState('')
+  const [sort, setSort] = useState<Sort>('percent')
 
   const run = async (nextForm: SpecForm, nextTargets: Record<string, string>) => {
     const found = validate(nextForm)
@@ -104,7 +117,18 @@ export function MatchPage() {
     eligible: matches?.filter((match) => match.eligible).length ?? 0,
     ineligible: matches?.filter((match) => !match.eligible).length ?? 0,
   }
-  const shown = matches?.filter((match) => filter === 'all' || match.eligible === (filter === 'eligible')) ?? []
+  const regions = unique(matches?.flatMap((match) => match.regions) ?? [])
+  const jobFields = unique(matches?.flatMap((match) => match.jobFields) ?? [])
+  const shown = (matches ?? [])
+    .filter((match) => filter === 'all' || match.eligible === (filter === 'eligible'))
+    .filter((match) => !financialOnly || match.financial)
+    .filter((match) => region === '' || match.regions.includes(region))
+    .filter((match) => jobField === '' || match.jobFields.includes(jobField))
+    .sort((a, b) => {
+      if (sort === 'name') return a.organization.localeCompare(b.organization, 'ko')
+      if (sort === 'latest') return (b.registeredOn ?? '').localeCompare(a.registeredOn ?? '')
+      return (b.percent ?? -1) - (a.percent ?? -1)
+    })
 
   return (
     <div className="page">
@@ -146,6 +170,30 @@ export function MatchPage() {
             <span className="n">{counts[value]}</span>
           </button>
         ))}
+        <button className={financialOnly ? 'chip selected' : 'chip'} onClick={() => setFinancialOnly(!financialOnly)}>
+          <Icon name="FINANCE" size={16} />
+          금융 공기업
+        </button>
+        <select className="chip" aria-label="지역" value={region} onChange={(event) => setRegion(event.target.value)}>
+          <option value="">지역 전체</option>
+          {regions.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+        <select className="chip" aria-label="직무" value={jobField} onChange={(event) => setJobField(event.target.value)}>
+          <option value="">직무 전체</option>
+          {jobFields.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+        <select className="chip" aria-label="정렬" value={sort} onChange={(event) => setSort(event.target.value as Sort)}>
+          {SORTS.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <span className="chip-count">{shown.length}건</span>
       </div>
       <div className="columns">
         <Card title="내 스펙" icon="user">
