@@ -204,7 +204,50 @@ def erd():
     c.save("erd.svg")
 
 
+def query_tuning():
+    c = Canvas(1180, 520)
+    columns = [
+        (40, "튜닝 전", "요청마다 연관 데이터를 한 건씩 조회", COLORS["red"], [
+            ("posting", "1", "where status = ? and verified = ?"),
+            ("criterion", "공고 수만큼", "where posting_id = ?"),
+            ("criterion_step", "기준 수만큼", "where criterion_id = ?"),
+            ("criterion_certificate", "기준 수만큼", "where criterion_id = ?"),
+            ("certificate", "1", "전체 조회"),
+        ], "공고 11건에 요청당 쿼리 30개"),
+        (420, "1차: 배치 조회", "hibernate.default_batch_fetch_size = 200", COLORS["yellow"], [
+            ("posting", "1", "where status = ? and verified = ?"),
+            ("criterion", "1", "where posting_id = any (?)"),
+            ("criterion_step", "기준 200개당 1", "where criterion_id = any (?)"),
+            ("criterion_certificate", "기준 200개당 1", "where criterion_id = any (?)"),
+            ("certificate", "1", "전체 조회"),
+        ], "공고 11건에 4개, 116건에 14개"),
+        (800, "2차: 메모리 보관", "PostingCatalog 가 60초마다 한 번 읽음", COLORS["green"], [
+            ("posting", "60초에 1", "요청은 메모리의 공고를 읽음"),
+            ("criterion", "60초에 1", "파싱과 가져오기 때 비움"),
+            ("criterion_step", "60초에 몇 번", ""),
+            ("criterion_certificate", "60초에 몇 번", ""),
+            ("certificate", "60초에 1", ""),
+        ], "공고 116건에 요청당 쿼리 0개"),
+    ]
+    for x, title, caption, color, rows, footer in columns:
+        c.add(f'<rect x="{x}" y="40" width="340" height="440" rx="14" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>')
+        c.add(f'<rect x="{x}" y="40" width="340" height="6" rx="3" fill="{color}"/>')
+        c.text(x + 20, 80, title, 18, 700)
+        c.text(x + 20, 102, caption, 12, color=MUTED)
+        for index, (table, count, clause) in enumerate(rows):
+            y = 132 + index * 60
+            c.add(f'<rect x="{x + 20}" y="{y}" width="300" height="48" rx="8" fill="#f3f4f5"/>')
+            c.text(x + 32, y + 20, table, 13, 700)
+            c.text(x + 308, y + 20, count, 12, 700, color, "end")
+            c.text(x + 32, y + 38, clause, 11, color=MUTED)
+        c.text(x + 170, 458, footer, 13, 700, color, "middle")
+    c.arrow([(384, 260), (416, 260)])
+    c.arrow([(764, 260), (796, 260)])
+    c.save("query-tuning.svg")
+
+
 if __name__ == "__main__":
+    query_tuning()
     architecture()
     pipeline()
     match_sync()

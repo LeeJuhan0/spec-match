@@ -110,9 +110,30 @@
 
 k6 로 20초 동안 일정한 도착률을 주고, Grafana 의 느린 쿼리 표와 `pg_stat_statements` 로 원인을 찾았습니다. AI 호출은 비용 때문에 부하 대상에서 뺐습니다.
 
+<p align="center">
+  <img src="docs/images/query-tuning.svg" width="100%" alt="튜닝 전, 배치 조회, 메모리 보관 단계의 테이블별 쿼리 수">
+</p>
+
+### 1차. 한 건씩 조회하던 연관 데이터를 묶어서 조회
+
 | 문제 | 해결 | 결과 |
 |---|---|---|
 | 매칭 한 번에 쿼리 30개. 기준별 자격증 조회 17번, 공고별 기준 조회 11번 | Hibernate 배치 조회 크기 200 | 쿼리 4개 |
+
+```sql
+-- 튜닝 전: 기준 한 건마다 한 번씩 실행
+select ci.criterion_id, ci.certificate_id from criterion_certificate ci where ci.criterion_id = $1
+select c.* from criterion c where c.posting_id = $1 order by c.id
+
+-- 튜닝 후: 식별자 배열로 한 번에 조회
+select ci.criterion_id, ci.certificate_id from criterion_certificate ci where ci.criterion_id = any ($1)
+select c.* from criterion c where c.posting_id = any ($1) order by c.id
+```
+
+```yaml
+# application.yaml 에 추가한 설정
+spring.jpa.properties.hibernate.default_batch_fetch_size: 200
+```
 
 | 초당 요청 | 튜닝 전 p95 | 튜닝 후 p95 | 튜닝 전 실패율 | 튜닝 후 실패율 |
 |---|---|---|---|---|
@@ -120,7 +141,35 @@ k6 로 20초 동안 일정한 도착률을 주고, Grafana 의 느린 쿼리 표
 | 600 | 89.4ms | 3.7ms | 0% | 0% |
 | 800 | 11.3s | 6.5ms | 31.3% | 0% |
 
-측정 조건과 원본 수치는 [`loadtest/results.md`](loadtest/results.md) 에 있습니다.
+공고 11건, 자격증 184종일 때의 측정입니다.
+
+### 2차. 요청마다 읽던 공고 전체를 메모리에 보관
+
+| 문제 | 해결 | 결과 |
+|---|---|---|
+| 공고가 116건으로 늘자 요청마다 기준 1,287건과 자격증 1,122종을 읽어 초당 200건에서 실패율 65% | 공개된 공고 전체를 `PostingCatalog` 가 메모리에 두고 60초마다 다시 읽음 | 요청당 쿼리 14개에서 0개 |
+| 메모리의 공고가 실제와 달라질 수 있음 | 파싱과 가져오기가 끝나면 보관한 내용을 비움 | 새 공고는 다음 요청부터, 공개 처리는 60초 안에 반영 |
+
+```java
+// MatchQueryService 의 변경: 리포지토리 두 개를 직접 읽던 것을 보관소 하나로 교체
+- List<CertificateEntity> certificates = certificateRepository.findAll();
+- new Postings(postingRepository.findAllPublished()).latestPerOrganization()
++ PublishedCatalog catalog = postingCatalog.get();
+```
+
+```
+변경 전  MatchQueryService -> PostingRepository, CertificateRepository -> PostgreSQL (요청마다)
+변경 후  MatchQueryService -> PostingCatalog -> PostingRepository, CertificateRepository -> PostgreSQL (60초마다)
+         PostingParseService, PostingImportService -> PostingCatalog.evict
+```
+
+| 초당 요청 | 보관 전 p95 | 보관 후 p95 | 보관 전 실패율 | 보관 후 실패율 |
+|---|---|---|---|---|
+| 200 | 7.58s | 8.9ms | 64.7% | 0% |
+| 400 | 21.1s | 11.9ms | 22.4% | 0% |
+| 800 | 측정하지 않음 | 225.8ms | 측정하지 않음 | 0% |
+
+공고 116건, 자격증 1,122종일 때의 측정입니다. 측정 조건과 원본 수치는 [`loadtest/results.md`](loadtest/results.md) 에 있습니다.
 
 <br>
 
@@ -136,6 +185,7 @@ k6 로 20초 동안 일정한 도착률을 주고, Grafana 의 느린 쿼리 표
 | 5xx 오류율, API 별 요청 수와 상태 | 오류가 어디서 나는지 | Prometheus, `http_server_requests_seconds_count` |
 | 큐 길이, 실패 큐에 쌓인 메시지 | 파싱이 밀리거나 실패했는지 | RabbitMQ, `rabbitmq_queue_messages_ready` |
 | DB 커넥션 | 커넥션을 기다리는 요청이 있는지 | Prometheus, `hikaricp_connections_pending` |
+| 느린 API 순 | p95 가 긴 순서로 정렬한 API 와 요청 수 | Prometheus, `http_server_requests_seconds_bucket` |
 | 느린 쿼리 상위 10개, 가장 많이 실행된 쿼리 | 어떤 쿼리가 느리고 몇 번 나갔는지 | PostgreSQL, `pg_stat_statements` |
 | AI 추출 기록 | 모델, 토큰, 지연, 평가 점수 | PostgreSQL, `extraction_log` |
 

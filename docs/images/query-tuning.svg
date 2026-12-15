@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" font-family="-apple-system, 'Pretendard Variable', 'Noto Sans KR', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b6fe0"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868b94"/></marker></defs>
+<rect width="1180" height="520" fill="#fff"/>
+<rect x="40" y="40" width="340" height="440" rx="14" fill="#fff" stroke="#dcdee3" stroke-width="1.5"/>
+<rect x="40" y="40" width="340" height="6" rx="3" fill="#e5484d"/>
+<text x="60" y="80" font-size="18" font-weight="700" fill="#1a1c20" text-anchor="start">튜닝 전</text>
+<text x="60" y="102" font-size="12" font-weight="400" fill="#868b94" text-anchor="start">요청마다 연관 데이터를 한 건씩 조회</text>
+<rect x="60" y="132" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="72" y="152" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">posting</text>
+<text x="348" y="152" font-size="12" font-weight="700" fill="#e5484d" text-anchor="end">1</text>
+<text x="72" y="170" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where status = ? and verified = ?</text>
+<rect x="60" y="192" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="72" y="212" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion</text>
+<text x="348" y="212" font-size="12" font-weight="700" fill="#e5484d" text-anchor="end">공고 수만큼</text>
+<text x="72" y="230" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where posting_id = ?</text>
+<rect x="60" y="252" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="72" y="272" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion_step</text>
+<text x="348" y="272" font-size="12" font-weight="700" fill="#e5484d" text-anchor="end">기준 수만큼</text>
+<text x="72" y="290" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where criterion_id = ?</text>
+<rect x="60" y="312" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="72" y="332" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion_certificate</text>
+<text x="348" y="332" font-size="12" font-weight="700" fill="#e5484d" text-anchor="end">기준 수만큼</text>
+<text x="72" y="350" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where criterion_id = ?</text>
+<rect x="60" y="372" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="72" y="392" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">certificate</text>
+<text x="348" y="392" font-size="12" font-weight="700" fill="#e5484d" text-anchor="end">1</text>
+<text x="72" y="410" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">전체 조회</text>
+<text x="210" y="458" font-size="13" font-weight="700" fill="#e5484d" text-anchor="middle">공고 11건에 요청당 쿼리 30개</text>
+<rect x="420" y="40" width="340" height="440" rx="14" fill="#fff" stroke="#dcdee3" stroke-width="1.5"/>
+<rect x="420" y="40" width="340" height="6" rx="3" fill="#d99a00"/>
+<text x="440" y="80" font-size="18" font-weight="700" fill="#1a1c20" text-anchor="start">1차: 배치 조회</text>
+<text x="440" y="102" font-size="12" font-weight="400" fill="#868b94" text-anchor="start">hibernate.default_batch_fetch_size = 200</text>
+<rect x="440" y="132" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="452" y="152" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">posting</text>
+<text x="728" y="152" font-size="12" font-weight="700" fill="#d99a00" text-anchor="end">1</text>
+<text x="452" y="170" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where status = ? and verified = ?</text>
+<rect x="440" y="192" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="452" y="212" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion</text>
+<text x="728" y="212" font-size="12" font-weight="700" fill="#d99a00" text-anchor="end">1</text>
+<text x="452" y="230" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where posting_id = any (?)</text>
+<rect x="440" y="252" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="452" y="272" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion_step</text>
+<text x="728" y="272" font-size="12" font-weight="700" fill="#d99a00" text-anchor="end">기준 200개당 1</text>
+<text x="452" y="290" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where criterion_id = any (?)</text>
+<rect x="440" y="312" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="452" y="332" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion_certificate</text>
+<text x="728" y="332" font-size="12" font-weight="700" fill="#d99a00" text-anchor="end">기준 200개당 1</text>
+<text x="452" y="350" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">where criterion_id = any (?)</text>
+<rect x="440" y="372" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="452" y="392" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">certificate</text>
+<text x="728" y="392" font-size="12" font-weight="700" fill="#d99a00" text-anchor="end">1</text>
+<text x="452" y="410" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">전체 조회</text>
+<text x="590" y="458" font-size="13" font-weight="700" fill="#d99a00" text-anchor="middle">공고 11건에 4개, 116건에 14개</text>
+<rect x="800" y="40" width="340" height="440" rx="14" fill="#fff" stroke="#dcdee3" stroke-width="1.5"/>
+<rect x="800" y="40" width="340" height="6" rx="3" fill="#079171"/>
+<text x="820" y="80" font-size="18" font-weight="700" fill="#1a1c20" text-anchor="start">2차: 메모리 보관</text>
+<text x="820" y="102" font-size="12" font-weight="400" fill="#868b94" text-anchor="start">PostingCatalog 가 60초마다 한 번 읽음</text>
+<rect x="820" y="132" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="832" y="152" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">posting</text>
+<text x="1108" y="152" font-size="12" font-weight="700" fill="#079171" text-anchor="end">60초에 1</text>
+<text x="832" y="170" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">요청은 메모리의 공고를 읽음</text>
+<rect x="820" y="192" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="832" y="212" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion</text>
+<text x="1108" y="212" font-size="12" font-weight="700" fill="#079171" text-anchor="end">60초에 1</text>
+<text x="832" y="230" font-size="11" font-weight="400" fill="#868b94" text-anchor="start">파싱과 가져오기 때 비움</text>
+<rect x="820" y="252" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="832" y="272" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion_step</text>
+<text x="1108" y="272" font-size="12" font-weight="700" fill="#079171" text-anchor="end">60초에 몇 번</text>
+<text x="832" y="290" font-size="11" font-weight="400" fill="#868b94" text-anchor="start"></text>
+<rect x="820" y="312" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="832" y="332" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">criterion_certificate</text>
+<text x="1108" y="332" font-size="12" font-weight="700" fill="#079171" text-anchor="end">60초에 몇 번</text>
+<text x="832" y="350" font-size="11" font-weight="400" fill="#868b94" text-anchor="start"></text>
+<rect x="820" y="372" width="300" height="48" rx="8" fill="#f3f4f5"/>
+<text x="832" y="392" font-size="13" font-weight="700" fill="#1a1c20" text-anchor="start">certificate</text>
+<text x="1108" y="392" font-size="12" font-weight="700" fill="#079171" text-anchor="end">60초에 1</text>
+<text x="832" y="410" font-size="11" font-weight="400" fill="#868b94" text-anchor="start"></text>
+<text x="970" y="458" font-size="13" font-weight="700" fill="#079171" text-anchor="middle">공고 116건에 요청당 쿼리 0개</text>
+<polyline points="384,260 416,260" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="764,260 796,260" fill="none" stroke="#3b6fe0" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
