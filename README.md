@@ -176,8 +176,16 @@ spring.jpa.properties.hibernate.default_batch_fetch_size: 200
 ## 🚢 운영
 
 <p align="center">
-  <img src="docs/images/grafana.jpg" width="100%" alt="요청 수, p95 응답 시간, 오류율, 큐 길이, DB 커넥션, 느린 쿼리를 보여 주는 Grafana 대시보드">
+  <img src="docs/images/grafana-prod.jpg" width="100%" alt="운영 서버의 Grafana 대시보드. p95 가 긴 순서의 API 표와 평균 실행 시간이 긴 순서의 쿼리 표">
 </p>
+
+<p align="center"><sub>운영 서버(t3.micro)의 대시보드입니다. 왼쪽 표는 p95 가 긴 순서의 API, 오른쪽 표는 평균 실행 시간이 긴 순서의 쿼리입니다. 자격증 1,122종을 통째로 내려주는 자격증 조회가 가장 느립니다.</sub></p>
+
+<p align="center">
+  <img src="docs/images/grafana.jpg" width="100%" alt="로컬 부하 테스트 중의 요청 수, p95 응답 시간, 큐 길이, DB 커넥션 대기">
+</p>
+
+<p align="center"><sub>로컬 부하 테스트 중의 화면입니다. 과부하 구간에서 DB 커넥션을 기다리는 요청이 190개까지 쌓였습니다.</sub></p>
 
 | 패널 | 보는 것 | 데이터 |
 |---|---|---|
