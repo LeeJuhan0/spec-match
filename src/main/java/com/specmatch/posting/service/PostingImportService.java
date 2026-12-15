@@ -8,6 +8,7 @@ import com.specmatch.posting.domain.ImportedPosting;
 import com.specmatch.posting.domain.PostingEntity;
 import com.specmatch.posting.repository.CertificateRepository;
 import com.specmatch.posting.repository.ExtractionLogRepository;
+import com.specmatch.posting.repository.PostingCatalog;
 import com.specmatch.posting.repository.PostingRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -27,6 +28,7 @@ public class PostingImportService {
 
     private final PostingRepository postingRepository;
     private final CertificateRepository certificateRepository;
+    private final PostingCatalog postingCatalog;
     private final ExtractionLogRepository extractionLogRepository;
     private final Clock clock;
 
@@ -50,6 +52,7 @@ public class PostingImportService {
         posting.describe(imported.organizationType(), imported.registeredOn());
         posting.applyParsed(imported.detail(), imported.extracted(), registerCertificates(imported), now);
         postingRepository.save(posting);
+        postingCatalog.evict();
         extractionLogRepository.save(ExtractionLogEntity.create(
                 posting.getId(),
                 imported.noticeText(),

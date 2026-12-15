@@ -1,6 +1,7 @@
 package com.specmatch.support;
 
 import com.specmatch.posting.repository.CertificateRepository;
+import com.specmatch.posting.repository.PostingCatalog;
 import com.specmatch.posting.repository.PostingRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,10 +39,14 @@ public abstract class IntegrationTestSupport {
     @Autowired
     protected CertificateRepository certificateRepository;
 
+    @Autowired
+    protected PostingCatalog postingCatalog;
+
     /** 테스트마다 공고를 비움 */
     @BeforeEach
     void resetData() {
         postingRepository.deleteAll();
         certificateRepository.deleteAll();
+        postingCatalog.evict();
     }
 }

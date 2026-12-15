@@ -13,6 +13,7 @@ import com.specmatch.posting.domain.PostingEntity;
 import com.specmatch.posting.messaging.PostingParseMessage;
 import com.specmatch.posting.repository.CertificateRepository;
 import com.specmatch.posting.repository.ExtractionLogRepository;
+import com.specmatch.posting.repository.PostingCatalog;
 import com.specmatch.posting.repository.PostingRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -30,6 +31,7 @@ public class PostingParseService {
 
     private final PostingRepository postingRepository;
     private final CertificateRepository certificateRepository;
+    private final PostingCatalog postingCatalog;
     private final ExtractionLogRepository extractionLogRepository;
     private final AlioClient alioClient;
     private final NoticePdfReader noticePdfReader;
@@ -55,6 +57,7 @@ public class PostingParseService {
                 extraction.extracted(),
                 registerCertificates(extraction.extracted().criteria()),
                 now);
+        postingCatalog.evict();
     }
 
     /** 추출한 자격증 이름 중 마스터에 없는 것을 등록 */

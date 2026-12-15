@@ -130,6 +130,12 @@ public class CriterionEntity {
         return criterion;
     }
 
+    /** 점수표와 인정 자격증을 미리 읽는다 */
+    void load() {
+        steps.size();
+        certificateIds.size();
+    }
+
     /** 공통 기준이거나 선택한 모집 분야의 기준인지 확인 */
     public boolean appliesTo(String selectedTarget) {
         return target.equals(COMMON_TARGET) || target.equals(selectedTarget);

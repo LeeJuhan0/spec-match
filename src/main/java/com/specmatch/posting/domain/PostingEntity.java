@@ -143,6 +143,12 @@ public class PostingEntity {
                 .toList();
     }
 
+    /** 트랜잭션 밖에서도 읽을 수 있게 전형과 기준, 기준의 점수표와 자격증을 미리 읽는다 */
+    public void load() {
+        stages.size();
+        criteria.forEach(CriterionEntity::load);
+    }
+
     /** 파싱이 끝났는지 확인 */
     public boolean isParsed() {
         return status == PostingStatusEnum.PARSED;
